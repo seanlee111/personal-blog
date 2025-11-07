@@ -12,6 +12,7 @@ interface Post {
   excerpt: string
   cover_image: string
   published: boolean
+  published_at?: string | null
 }
 
 export default function PostEditor({ post }: { post?: Post }) {

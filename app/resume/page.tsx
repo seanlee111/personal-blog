@@ -49,7 +49,7 @@ export default async function ResumePage() {
     }
     acc[category].push(skill)
     return acc
-  }, {} as Record<string, typeof skills>)
+  }, {} as Record<string, Array<typeof skills[number]>>)
 
   return (
     <div className="container mx-auto px-4 py-12">
@@ -165,7 +165,7 @@ export default async function ResumePage() {
                   )}
                   {project.technologies && project.technologies.length > 0 && (
                     <div className="flex flex-wrap gap-2 mb-4">
-                      {project.technologies.map((tech, idx) => (
+                      {project.technologies.map((tech: string, idx: number) => (
                         <span
                           key={idx}
                           className="px-3 py-1 bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 rounded-full text-sm"
@@ -214,7 +214,7 @@ export default async function ResumePage() {
                 <div key={category}>
                   <h3 className="text-xl font-semibold mb-4">{category}</h3>
                   <div className="grid gap-4 md:grid-cols-2">
-                    {categorySkills.map((skill) => (
+                    {(categorySkills as Array<typeof skills[number]>).map((skill) => (
                       <div key={skill.id}>
                         <div className="flex justify-between items-center mb-2">
                           <span className="font-medium">{skill.name}</span>
